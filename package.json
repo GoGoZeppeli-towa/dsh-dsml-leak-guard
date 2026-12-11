@@ -1,7 +1,7 @@
 {
   "name": "dsh-dsml-leak-guard",
-  "version": "0.1.0",
-  "description": "DSH host plugin: drop DeepSeek DSML control-tag blocks that gateways leak as plain text, and turn the resulting silent empty turn into a retryable error.",
+  "version": "0.2.0",
+  "description": "DSH host plugin: strip DeepSeek DSML control tags that gateways leak as plain text — tag-only blocks and prose followed by tags — and turn the resulting broken turn into a retryable error.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
