@@ -215,3 +215,16 @@ test('a whitespace-only block is passed through untouched', async () => {
   const input = [blockStart(0, 'text'), textDelta(0, '\n'), blockEnd(0, { type: 'text', text: '\n' }), finish('stop')]
   assert.deepEqual(await collect(input), input)
 })
+
+test('text delivered only on block-end is still inspected', async () => {
+  const input = [blockStart(0, 'text'), blockEnd(0, { type: 'text', text: `done.\n${CLOSE_INVOKE}` }), finish('stop')]
+  const chunks = await collect(input)
+  assert.equal(leaked(chunks), false)
+  assert.equal(chunks.some((c) => c.type === 'block-end'), false)
+  assert.equal(chunks.at(-1).reason.failure.code, 'EMPTY_RESPONSE')
+})
+
+test('a clean block with no deltas is passed through untouched', async () => {
+  const input = [blockStart(0, 'text'), blockEnd(0, { type: 'text', text: 'just the block text' }), finish('stop')]
+  assert.deepEqual(await collect(input), input)
+})
