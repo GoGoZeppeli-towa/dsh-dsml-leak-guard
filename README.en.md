@@ -101,6 +101,7 @@ This one stays narrow on purpose: it does not parse tag internals or rewrite wha
 
 ## Changelog
 
+- 0.2.1: widened `engines.dsh` to `>=0.2.1-rc.2 <0.5.0-0` so DSH 0.3 / 0.4 no longer disables the plugin at boot preflight; the stream protocol is unchanged.
 - 0.2.0: prose followed by tags is caught too (previously only tag-only blocks were); prose still streams, with a 16-character delay at the tail.
 - 0.1.0: tag-only blocks only.
 
