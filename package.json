@@ -48,6 +48,6 @@
   },
   "scripts": {
     "check": "node --check lib/index.js",
-    "test": "node --test test/guard.test.mjs"
+    "test": "node --test test/guard.test.mjs test/manifest.test.mjs"
   }
 }
